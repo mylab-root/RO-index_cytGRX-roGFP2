@@ -18,18 +18,20 @@ Each channel must contain exactly one image plane. Z-stacks are not supported. E
 
 Zeiss LSM 980 laser-scanning confocal microscope
 
-| Parameters         | Channel 1      | Channel 2      | Channel 3      |
-| :----------------- | :----------:   | :----------:   | :----------:   |
-| Excitation peak    | 405 nm         | 488 nm         | 561 nm         |
-| Emission peak      | 505 ~ 529 nm   | 505 ~ 529 nm   | 565 ~ 600 nm   |
-| Magnification      | 20X            | 20X            | 20X            |
-| Laser intensity    |                | 16.0%          |                |
-| Master Gain        |                | 700 V          |                |
-| Digital Gain       |                | 1.0            |                |
-| Pinhole            | 1 AU           | 1 AU           | 1 AU           |
-| Scan speed         | 6              | 6              | 6              |
-| Scan direction     | <b>&xrarr;</b> | <b>&xrarr;</b> | <b>&xrarr;</b> |
+| Parameters                    | Channel 1        | Channel 2        | Channel 3        |
+| :-----------------            | :----------:     | :----------:     | :----------:     |
+| Excitation peak               | 405 nm           | 488 nm           | 561 nm           |
+| Emission peak                 | 505 ~ 529 nm     | 505 ~ 529 nm     | 565 ~ 600 nm     |
+| Magnification                 | 20X              | 20X              | 20X              |
+| Laser intensity <sup>*</sup>  | 80%              | 5.0%             | 60%              |
+| Master Gain <sup>*</sup>      | 862 V            | 862 V            | 991 V            |
+| Digital Gain                  | 1.0              | 1.0              | 1.0              |
+| Pinhole                       | 33 &mu;m         | 33 &mu;m         | 33 &mu;m         |
+| Scan speed                    | 6                | 6                | 6                |
+| Scan direction                | <b>&xrarr;</b>   | <b>&xrarr;</b>   | <b>&xrarr;</b>   |
 |||||
+
+<sup>*</sup> These parameters vary with experimental conditions and should be kept as low as possible—especially Master Gain—because saturated or overly strong fluorescence signals impair downstream computational analysis.
 
 <div style='page-break-after: always;'></div>
 
@@ -51,10 +53,12 @@ Zeiss LSM 980 laser-scanning confocal microscope
 
 4. Click `Select folder` again to reload the directory and its updated metadata. The program will then display the number of CZI files detected.
 
-5. Select either `Run local` or `Run global` to start the analysis. Personally recommend `Run global`.
+5. Select either `Run local` or `Run global` to start the analysis.
 
-> - `Run local`: Calculates the RO index for each individual image before image mosaicking. Both pre-mosaic images and the final mosaic images will be generated.
-> - `Run global`: Performs image mosaicking first and calculates the RO index using the resulting mosaic. Only the final mosaic images will be generated.
+> - `Run local`: Calculates the RO index for each individual image before image mosaicking. Both pre-mosaic images and the final mosaic images will be generated. This option provides higher-resolution signals at the expense of biological realism.
+> - `Run global`: Performs image mosaicking first and calculates the RO index using the resulting mosaic. Only the final mosaic images will be generated. This option offers lower sensitivity in exchange for more biologically realistic results.
+
+<div style='page-break-after: always;'></div>
 
 ## 3. Output Structure
 
@@ -93,16 +97,19 @@ The average RO-index can be interpreted as follows:
 > - Positive average RO-index: The selected tissue region tends toward a more oxidized state.
 > - Average RO-index close to zero: The selected tissue region exhibits an intermediate redox state.
 
-These measurements provide a convenient way to compare the relative redox status of different tissues or experimental conditions.
 
 <br><hr><h2 style="text-align: center">Done !!!</h2><hr>
 <div style='page-break-after: always;'></div>
 
-# Bug Reports and Technical Support
+# Example
 
-If you encounter any issues, bugs, or unexpected behavior while using this program, please report them via the [Issues page](https://github.com/P10911004-NPUST/rootpheno/issues).
+![Example](./ro-index.jpg)
 
-Alternatively, you can contact me directly at <b style='color: blue;'>p10911004@gmail.com</b>.
+<br>
+
+# Bug Reports
+
+If you encounter any issues, bugs, or unexpected behavior while using this program, please report them via the [Issues page](https://github.com/P10911004-NPUST/rootpheno/issues). Alternatively, you can contact me directly at <b style='color: blue;'>p10911004@gmail.com</b>.
 
 # References
 
